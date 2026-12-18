@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#311d58"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob: data:; font-src 'self' data:; frame-src 'self' blob: data: about:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>НЕЙРОБУНТ · Кабинет</title>
+<style id="welcome">
+*{box-sizing:border-box}body{margin:0;color:#fffbff;font:17px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:#241541}
+main{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 75% 1%,#6842bb8c,transparent 58%)}
+section{width:min(565px,100%);overflow-wrap:anywhere}b{color:#ffc991;letter-spacing:.07em;font-size:14px}h1{font-size:clamp(34px,6.6vw,57px);line-height:1.04;letter-spacing:-.043em;margin:19px 0 15px}p{max-width:48ch;color:#e4ddf8;margin:0 0 25px}a,button{display:inline-flex;text-decoration:none;color:#27163c;background:#ffc58c;padding:13px 20px;font:inherit;font-weight:650;border:0;border-radius:14px;cursor:pointer}button:focus,a:focus{outline:2px solid #fff;outline-offset:3px}progress{width:100%;height:9px;accent-color:#ffc58c} [hidden]{display:none}
+</style></head>
+<body><main><section role="status" aria-live="polite">
+<b>НЕЙРОБУНТ · ЛИЧНЫЙ КАБИНЕТ</b><h1 id="gate_title">Открываем курс</h1>
+<p id="gate_copy">Загружаем твою учебную программу.</p>
+<progress id="busy" aria-label="Загружаем курс"></progress>
+<button id="retry" hidden>Повторить</button>
+<a id="program" hidden href="https://neirobunt.nevikahub.ru/">Открытая программа курса</a>
+<noscript><p>Чтобы перейти к занятиям, открой персональную ссылку в браузере с включённым JavaScript.</p></noscript>
+</section></main>
+<script>
+(()=>{
+'use strict';
+const byId=id=>document.getElementById(id);
+const manifest={"art":["4cb919693230b30e.bin","85ed0fe545a5798f.bin","4833c2cb78addc32.bin"],"v01":["e2624c5787cd3097.bin"],"v02":["f5c6a98f10475a76.bin"],"v03":["2fc954ffad46b103.bin"],"v04":["f1be0fa2b563bbfc.bin"],"v05":["2d8d69904de6b623.bin"],"v06":["2faf108264a3cec1.bin"],"v07":["ed10e7cddcc8b976.bin"],"v08":["de618d2853c217b1.bin"],"v09":["04b94ea324109f60.bin"],"v10":["aa43e5bf39026a71.bin"],"v11":["2b907c3fd33182e9.bin"],"v12":["1b8959199525ed63.bin"],"v13":["90231d4e5c2cc653.bin"],"vCup":["3363b8e960f55641.bin","c0e60f4cedf795f5.bin","e333de6913cbb5b7.bin","7792f2e65257d7fc.bin","f57941c6fb32e2e3.bin","7ca3fffdf88039d9.bin"],"c0":["64db2d28c6e1545e.bin"],"c1":["b22cd5e1f6f262a0.bin"],"c2":["c67d28f46208c469.bin"],"c3":["6d31370cf242c5ba.bin"],"c4":["f74596c94cb349aa.bin"],"demo":["27260c857d42856d.bin"],"course":["6ae044acca460748.bin"]},encoder=new TextEncoder(),decoder=new TextDecoder();
+let supplied=/^#k=([a-f0-9]{64})$/.exec(location.hash)?.[1];
+let keytext=supplied;
+if(!supplied){try{keytext=sessionStorage.getItem('nb-private-view')}catch{}}
+function message(title,note,retry=false){
+ byId('gate_title').textContent=title;byId('gate_copy').textContent=note;byId('busy').hidden=true;byId('retry').hidden=!retry;byId('program').hidden=retry;
+}
+async function group(ids){
+ const items=await Promise.all(ids.map(async name=>{
+   const ctrl=new AbortController(),t=setTimeout(()=>ctrl.abort(),36000);
+   try{let r=await fetch('./'+name,{credentials:'omit',cache:'default',referrerPolicy:'no-referrer',signal:ctrl.signal});if(!r.ok)throw Error('response');return new Uint8Array(await r.arrayBuffer())}
+   finally{clearTimeout(t)}
+ }));
+ const combined=new Uint8Array(items.reduce((s,b)=>s+b.length,0));
+ let ptr=0;for(let part of items){combined.set(part,ptr);ptr+=part.length}
+ return combined;
+}
+async function load(){
+ if(!keytext||!/^[a-f0-9]{64}$/.test(keytext)){
+  message('Доступ по личной ссылке','Открой полную ссылку, которую получила от автора. Здесь можно посмотреть открытую часть программы.');return;
+ }
+ if(!globalThis.crypto?.subtle||!window.DecompressionStream){
+  message('Открой курс в браузере','Скопируй полную ссылку и открой её в современной версии Chrome или Safari. Встроенный просмотр может не поддерживать защищённые материалы.');return;
+ }
+ byId('gate_title').textContent='Открываем курс';byId('gate_copy').textContent='Загружаем твою учебную программу.';byId('busy').hidden=false;byId('retry').hidden=true;byId('program').hidden=true;
+ try{
+  const k=await crypto.subtle.importKey('raw',new Uint8Array(keytext.match(/../g).map(v=>parseInt(v,16))),'AES-GCM',false,['decrypt']);
+  async function getAsset(id,zip=false){
+   const b=await group(manifest[id]);
+   const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:encoder.encode('nb-v1-'+id)},k,b.slice(12));
+   if(!zip)return data;
+   const content=new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'));
+   return new Response(content).arrayBuffer()
+  }
+  const payload=JSON.parse(decoder.decode(await getAsset('course',true)));
+  if(payload.course.less.length!==72)throw Error('invalid');
+  try{sessionStorage.setItem('nb-private-view',keytext)}catch{}
+  if(supplied){try{history.replaceState(null,'',location.pathname+'#home')}catch{}}
+  keytext=null;supplied=null;
+  byId('welcome').textContent=payload.style;
+  document.body.innerHTML=payload.body;
+  const js=document.createElement('script');
+  window.__courseSession={getAsset,course:payload.course};
+  js.textContent='(function(active){ "use strict"; const {course,getAsset}=active; delete window.__courseSession;\n'+payload.script+'\n})(window.__courseSession);';
+  document.body.appendChild(js);js.remove()
+ }catch(e){
+   if(!byId('gate_title'))return;
+   if(e.name==='OperationError'){
+    try{sessionStorage.removeItem('nb-private-view')}catch{}
+    message('Ссылка не подошла','Открой исходную ссылку полностью. Если она обрезалась в сообщении, используй кнопку перехода в переписке.');
+   }else message('Загрузка прервалась','Проверь интернет и повтори попытку. Если встроенный просмотр не загружается, открой полную ссылку в Chrome или Safari.',true);
+ }
+}
+byId('retry').onclick=load;
+load();
+})();
+</script></body></html>
