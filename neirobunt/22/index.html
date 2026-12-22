@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; frame-src 'self' about: blob: data:; worker-src 'self' blob:; form-action 'none';base-uri 'none';object-src 'none'">
+<meta name="theme-color" content="#311d58"><title>НЕЙРОБУНТ · Учебный кабинет</title>
+<style id="lobby">*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 90% 30%,#ffdec6,transparent 58%),linear-gradient(145deg,#e1d6ff,#fff 60%);font:17px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100dvh;color:#261c42;display:grid;place-items:center;padding:20px}main{width:min(100%,480px);background:#fffffff5;padding:clamp(22px,6vw,43px);border-radius:29px;box-shadow:0 12px 58px #50389c15}strong{background:linear-gradient(135deg,#8154d6,#321658);box-shadow:inset 0 2px 6px #ffffff61,0 5px 15px #331e7730;color:#fff;border-radius:16px;display:inline-grid;width:46px;height:46px;font-size:25px;place-items:center;margin-right:10px}b{letter-spacing:.03em}h1{line-height:1.12;letter-spacing:-.04em;font-size:clamp(28px,6vw,38px)}p{color:#554b67;margin-bottom:0}progress{width:100%;margin-top:24px;accent-color:#724ac7}button{border:none;background:#fe884f;font:inherit;font-weight:650;color:#261632;border-radius:14px;padding:12px 20px;cursor:pointer;margin-top:22px}</style>
+</head><body>
+<main><b><strong>Н</strong> НЕЙРОБУНТ</b><h1 id="greet">Учебный кабинет</h1><p role="status" id="state">Для входа открой полную ссылку, которую получила твоя группа. Если открылся встроенный браузер мессенджера, скопируй ссылку целиком и вставь её в Chrome или Safari.</p><progress id="meter" hidden></progress><button id="again" hidden>Попробовать ещё раз</button><noscript>Включи JavaScript для доступа к урокам.</noscript></main>
+<script>
+(async()=>{
+ const films={"lesson-01": "e894880c5764f793a97c.bin", "lesson-02": "b2cda9c69a04a197847a.bin", "lesson-03": "ee83df9f2daa8fac48c5.bin", "lesson-04": "ba1886cdadd265d7d041.bin", "lesson-05": "fa3d95ed183015922af7.bin", "lesson-06": "c5ceb3b16e674e3ca1e3.bin", "lesson-07": "0582b92e72820ec460d4.bin", "lesson-08": "7343ce416458e95e64ba.bin", "lesson-09": "8428d7718e7472f11d4c.bin", "lesson-10": "864f82cd1dc4fe6585d2.bin", "lesson-11": "011c29bb8c807d51c79e.bin", "lesson-12": "c67b3aa74c830fcb445b.bin", "lesson-13": "1e60069850bd86359f08.bin", "lesson-14": "ce7f0c15b648dd797867.bin", "lesson-15": "0e50a1d46144dac0f546.bin", "lesson-16": "4050102f0b06bef6beda.bin", "lesson-17": "4daa64530e8e7b26ded2.bin", "lesson-18": "02d716460383ad4808e6.bin", "lesson-19": "7362f5548fa897814c17.bin", "lesson-20": "ab92d69f212102a643fe.bin", "lesson-21": "8d69b85316e90de1073d.bin", "lesson-22": "4a19c175f60807ff0b73.bin", "lesson-23": "fdc726f558b495d60386.bin", "lesson-24": "7af11b9a7f4021ce4ebe.bin", "lesson-25": "c3990e5977aa0246b85e.bin", "lesson-26": "0f632fdac9adf49a4c56.bin", "lesson-27": "698c56f3289218f49706.bin", "lesson-28": "c73708efcb9e65d4bbec.bin", "lesson-29": "ef27c135bab5126db5a9.bin", "lesson-30": "48a67c4d0e01d2e6bc0c.bin", "lesson-31": "775915363ef2663bdbe3.bin", "lesson-32": "92dd183828941598d90a.bin", "lesson-33": "7e87436e10caf77f9947.bin", "lesson-34": "8290ce02010753518c77.bin", "lesson-35": "dc04e42db9270420c37e.bin", "lesson-36": "0521f25f7caa192dc454.bin", "lesson-37": "e0f82f44909cbf93d9a1.bin", "lesson-38": "d7eeca6099b92211c15a.bin", "lesson-39": "9f63b21d336dd1786676.bin", "lesson-40": "99c155e7702108038f20.bin", "lesson-41": "82735496e3196b4711f0.bin", "lesson-42": "a05d6a2528bf4066ca28.bin", "lesson-43": "7262856f0e551019596b.bin", "lesson-44": "70405243aeb879606ce0.bin", "lesson-45": "90fdaeac93c33c4c9d2e.bin", "lesson-46": "46e89992016af58fcbe1.bin", "lesson-47": "4864b054ab1b90cbb656.bin", "lesson-48": "29d9d14b29683d85f2bd.bin", "lesson-49": "ca53ad804170602abb84.bin", "lesson-50": "0a51c7d925d6bcb4c65a.bin", "lesson-51": "ecdadfbff2c492251ff5.bin", "lesson-52": "22cfb74e0ddd8aaaafaa.bin", "lesson-53": "de83a3514947fbc713cf.bin", "lesson-54": "40d059b39be1110e5c91.bin", "lesson-55": "e00346d4817cc3d9e441.bin", "lesson-56": "1d16b8c73c6b24002ad3.bin", "lesson-57": "d2a77dfdc2366fa28463.bin", "lesson-58": "f6aad8a6cf5c848398f1.bin", "lesson-59": "5837fb73b20ee8423014.bin", "lesson-60": "0bafcd025834c4709f35.bin", "lesson-61": "b0edaafd52f4284630b5.bin", "lesson-62": "6f132398f26720aa3ddd.bin", "lesson-63": "2005947fea8296f3715f.bin", "lesson-64": "008405ee5e8490eb844f.bin", "lesson-65": "642132453511ab5d4620.bin", "lesson-66": "498c41f0d288ca5ef9af.bin", "lesson-67": "f82906cb2b138fa43c0a.bin", "lesson-68": "e7b3daf78945ce036c12.bin", "lesson-69": "3d6144be66d000b220ba.bin", "lesson-70": "8eb524d81e5398371e21.bin", "lesson-71": "7cc761e4b38fcf45dcd9.bin", "lesson-72": "3b7fc40c846dbfa0a56b.bin"},pieces=["2498010a633127126100.bin", "4a9331d719f22207b24c.bin", "7000c850c4bf49325777.bin", "fd6c38f72efe48e417cf.bin", "367e31549fc88034fd0a.bin", "81b84fec96a2a999d6d1.bin", "aa255c6994005eb6f5d2.bin", "e2166b108ef288a418a4.bin", "f115b3ee3aa0b5263557.bin"],slot='nb22.private',link=/^#k=([a-f0-9]{64})$/i.exec(location.hash)
+ const $id=t=>document.getElementById(t), h=$id('greet'),p=$id('state'),bar=$id('meter'),again=$id('again')
+ if(window.top!==window.self){p.textContent='Открой полную ссылку в отдельной вкладке браузера.';return}
+ window.addEventListener('hashchange',()=>{if(/^#k=[a-f0-9]{64}$/i.test(location.hash))location.reload()})
+ let raw=link?.[1]
+ if(!raw)try{raw=sessionStorage.getItem(slot)}catch{}
+ if(!raw||!/^[a-f0-9]{64}$/i.test(raw))return
+ if(!window.crypto?.subtle||!window.DecompressionStream){p.textContent='В этой версии браузера нет поддержки защищённого просмотра. Открой ссылку в актуальном Chrome, Edge, Firefox или Safari.';return}
+ if(link)history.replaceState(null,'',location.pathname+'#home')
+ async function start(){
+  h.textContent='Открываем уроки…'
+  p.textContent='Сначала загрузятся материалы и тетрадь. Видео загрузится, когда откроешь нужный урок.'
+  again.hidden=true;bar.hidden=false;bar.max=pieces.length;bar.value=0
+  try{
+   const key=await crypto.subtle.importKey('raw',new Uint8Array(raw.match(/../g).map(x=>parseInt(x,16))),'AES-GCM',false,['decrypt'])
+   async function fetchPart(id,file){
+    const c=new AbortController(),timeout=setTimeout(()=>c.abort(),85000)
+    try{
+     if(!/^[a-f0-9]{20}\.bin$/.test(file))throw Error('Missing')
+     const r=await fetch('./'+file,{credentials:'omit',referrerPolicy:'no-referrer',signal:c.signal,redirect:'error'})
+     if(!r.ok)throw Error('Offline')
+     const a=await r.arrayBuffer()
+     return await crypto.subtle.decrypt({name:'AES-GCM',iv:a.slice(0,12),additionalData:new TextEncoder().encode(id)},key,a.slice(12))
+    }finally{clearTimeout(timeout)}
+   }
+   let next=0,done=0;const blocks=[]
+   async function grab(){while(next<pieces.length){const i=next++;blocks[i]=await fetchPart('page-'+i,pieces[i]);bar.value=++done}}
+   await grabFirst()
+   async function grabFirst(){blocks[0]=await fetchPart('page-0',pieces[next++]);bar.value=++done}
+   await Promise.all([grab(),grab(),grab(),grab()])
+   p.textContent='Готовим кабинет…'
+   const html=await new Response(new Blob(blocks).stream().pipeThrough(new DecompressionStream('gzip'))).text()
+   blocks.length=0
+   const doc=new DOMParser().parseFromString(html,'text/html'), script=[...doc.querySelectorAll('script:not([type])')].at(-1)
+   if(!script||!doc.getElementById('courseData'))throw Error('No data')
+   const run=document.createElement('script');run.textContent=script.textContent;script.remove()
+   window.lessonSource=async z=>{const n='lesson-'+String(z).padStart(2,'0');return new Blob([await fetchPart(n,films[n])],{type:'video/mp4'})}
+   try{sessionStorage.setItem(slot,raw)}catch{}
+   $id('lobby').remove()
+   document.head.append(...doc.querySelectorAll('style'))
+   document.body.replaceChildren(...Array.from(doc.body.childNodes))
+   document.body.append(run)
+   const exit=document.createElement('button')
+   exit.textContent='Выйти';exit.title='Закрыть доступ в этой вкладке. Для входа снова понадобится полная ссылка.'
+   exit.addEventListener('click',()=>{if(confirm('Для следующего входа понадобится полная ссылка. Записи в этом браузере сохранятся. Выйти?')){try{sessionStorage.removeItem(slot)}catch{}history.replaceState(null,'',location.pathname);location.reload()}})
+   exit.className='flat';exit.style.cssText='font-size:13px;font-weight:650;padding:9px 10px;background:#eee9ff;color:#5834ab;border-radius:12px;min-height:36px'
+   document.querySelector('.topMeta .profile').replaceWith(exit)
+  }catch(e){
+   bar.hidden=true
+   if(e.name==='OperationError'){h.textContent='Проверь ссылку';p.textContent='Открой исходную ссылку целиком, со всеми символами после #. Если это не помогло, запроси доступ у автора курса.';try{sessionStorage.removeItem(slot)}catch{}}
+   else{h.textContent='Загрузка прервалась';p.textContent='Проверь соединение и нажми кнопку ниже. Записи в тетради останутся на этом устройстве.';again.hidden=false;again.onclick=start}
+  }
+ }
+ await start()
+})()
+</script>
+</body></html>
